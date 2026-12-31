@@ -2,8 +2,9 @@ FROM oven/bun:1-alpine
 
 WORKDIR /srv
 
-RUN apk add --no-cache curl && \
-    curl -fsSL https://githubusercontent.com -o genossrv.min.js && \
+# Installe le paquet officiel et copie le serveur intégré
+RUN bun add genosdb && \
+    cp node_modules/genosdb/dist/genossrv.min.js . && \
     mkdir -p /srv/data
 
 ENV GDB_DB_PATH=/srv/data/data.sqlite
